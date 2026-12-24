@@ -13,7 +13,7 @@
     <link rel="icon" type="image/png" href="./icons/icon-192.png" />
     <link rel="apple-touch-icon" href="./icons/icon-192.png" />
     <style>html,body{height:100dvh;margin:0;overflow:hidden}#renderCanvas{outline:none;width:100%;height:100%;display:block}#status{color:#fff;pointer-events:none;background:#0000008c;border-radius:4px;padding:4px 8px;font:13px/1.4 system-ui,sans-serif;position:fixed;top:8px;left:8px}#skateHud,#trickHud,#controls,#parkGuide,#playersHud{color:#fff5dd;background:#191e22d4;border-radius:6px;padding:10px 14px;font:14px/1.5 system-ui,sans-serif;position:fixed}#parkGuide{background:#191e22f0;width:min(320px,42vw);max-height:65vh;font-size:12px;bottom:76px;left:12px;overflow:auto}#parkGuide svg{border:1px solid #536064;border-radius:4px;width:100%;margin-top:10px;display:block}#parkGuide summary{cursor:pointer;font-weight:700}#parkGuide details{border-top:1px solid #424b4d;padding:5px 0}#parkGuide p{margin:5px 0 8px}.park-orientation{color:#bac6c7;font-size:10px}#skateHud{bottom:12px;left:12px}#trickHud{pointer-events:none;font-size:20px;top:50px;left:12px}#controls{max-width:325px;max-height:65vh;top:12px;right:12px;overflow:auto}#controls summary{cursor:pointer;font-weight:700}#controls p{margin:8px 0 0}#playersHud{white-space:pre-line;max-width:260px;font-size:12px;bottom:12px;right:12px}#installApp{z-index:5;left:50%;top:max(12px, env(safe-area-inset-top));color:#fff5dd;cursor:pointer;background:#191e22ed;border:1px solid #fff5dd80;border-radius:8px;padding:10px 14px;font:700 14px system-ui,sans-serif;position:fixed;transform:translate(-50%)}.touch-enabled #installApp{top:calc(max(12px, env(safe-area-inset-top)) + 80px)}@media (width<=700px){#controls{max-width:220px;font-size:12px;top:auto;bottom:65px}#trickHud{max-width:80vw;font-size:16px}#skateHud{font-size:12px}#playersHud{max-width:160px;bottom:58px}}</style>
-    <script type="module" crossorigin src="/skaterboy-game/assets/index-DNvBXnwu.js"></script>
+    <script type="module" crossorigin src="/skaterboy-game/assets/index-Bkrw-js4.js"></script>
     <link rel="modulepreload" crossorigin href="/skaterboy-game/assets/rolldown-runtime-XKyaHtl9.js">
     <link rel="modulepreload" crossorigin href="/skaterboy-game/assets/observable.pure-B5E8yEYx.js">
     <link rel="modulepreload" crossorigin href="/skaterboy-game/assets/logger-CuBYPcDK.js">
@@ -38,9 +38,35 @@
     <link rel="modulepreload" crossorigin href="/skaterboy-game/assets/decorators-rZk2_OQ1.js">
     <link rel="modulepreload" crossorigin href="/skaterboy-game/assets/math.color.pure-DaOxlZJA.js">
     <link rel="modulepreload" crossorigin href="/skaterboy-game/assets/decorators.serialization-Nsto8B_r.js">
+    <link rel="modulepreload" crossorigin href="/skaterboy-game/assets/baseTexture.pure-DlxHOXaD.js">
+    <link rel="modulepreload" crossorigin href="/skaterboy-game/assets/preload-helper-Cx8b2iOv.js">
     <link rel="modulepreload" crossorigin href="/skaterboy-game/assets/smartArray-BRfcgNbX.js">
-    <link rel="modulepreload" crossorigin href="/skaterboy-game/assets/math.plane-C7tky_ti.js">
+    <link rel="modulepreload" crossorigin href="/skaterboy-game/assets/animation.pure-C0qVRVZg.js">
+    <link rel="modulepreload" crossorigin href="/skaterboy-game/assets/drawWrapper-DOnb5BzV.js">
+    <link rel="modulepreload" crossorigin href="/skaterboy-game/assets/effectRenderer.pure-4FY-aeBB.js">
     <link rel="modulepreload" crossorigin href="/skaterboy-game/assets/lightConstants-CPXmnI-a.js">
+    <link rel="modulepreload" crossorigin href="/skaterboy-game/assets/renderingManager-DhDT9Q5G.js">
+    <link rel="modulepreload" crossorigin href="/skaterboy-game/assets/pointerEvents-KSZlobCn.js">
+    <link rel="modulepreload" crossorigin href="/skaterboy-game/assets/keyboardEvents-CGYiptFb.js">
+    <link rel="modulepreload" crossorigin href="/skaterboy-game/assets/math.plane-C7tky_ti.js">
+    <link rel="modulepreload" crossorigin href="/skaterboy-game/assets/scene.pure-CV6z-6kL.js">
+    <link rel="modulepreload" crossorigin href="/skaterboy-game/assets/material.pure-C49kPGjf.js">
+    <link rel="modulepreload" crossorigin href="/skaterboy-game/assets/texture.pure-CV-c2zR5.js">
+    <link rel="modulepreload" crossorigin href="/skaterboy-game/assets/postProcess.pure-BRY3oz8l.js">
+    <link rel="modulepreload" crossorigin href="/skaterboy-game/assets/imageProcessing-CWeyuyV3.js">
+    <link rel="modulepreload" crossorigin href="/skaterboy-game/assets/shadowsVertex--0nVb1Fg.js">
+    <link rel="modulepreload" crossorigin href="/skaterboy-game/assets/sceneUboDeclaration-B5VhSG0v.js">
+    <link rel="modulepreload" crossorigin href="/skaterboy-game/assets/meshUboDeclaration-BmNu2KU_.js">
+    <link rel="modulepreload" crossorigin href="/skaterboy-game/assets/pbrUboDeclaration-C6VSFqZI.js">
+    <link rel="modulepreload" crossorigin href="/skaterboy-game/assets/mainUVVaryingDeclaration-BBamQlxR.js">
+    <link rel="modulepreload" crossorigin href="/skaterboy-game/assets/helperFunctions-D89zo_74.js">
+    <link rel="modulepreload" crossorigin href="/skaterboy-game/assets/pbrBRDFFunctions-BCNINF-p.js">
+    <link rel="modulepreload" crossorigin href="/skaterboy-game/assets/harmonicsFunctions-QSz_WdsQ.js">
+    <link rel="modulepreload" crossorigin href="/skaterboy-game/assets/logDepthDeclaration-3gXGtHbI.js">
+    <link rel="modulepreload" crossorigin href="/skaterboy-game/assets/objectIdFunctions-BCg-H1o3.js">
+    <link rel="modulepreload" crossorigin href="/skaterboy-game/assets/logDepthFragment-BPon2Z56.js">
+    <link rel="modulepreload" crossorigin href="/skaterboy-game/assets/pbrDebug-1DxhnuxG.js">
+    <link rel="modulepreload" crossorigin href="/skaterboy-game/assets/reflectionFunction-BilO2Q4B.js">
     <link rel="stylesheet" crossorigin href="/skaterboy-game/assets/index-BR5Mcts2.css">
   </head>
   <body>

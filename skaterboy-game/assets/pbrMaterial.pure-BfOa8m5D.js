@@ -1,1 +1,0 @@
-export{o as PBRMaterial,s as RegisterPBRMaterial,c as RegisterPbrMaterial}from"./modelTemplate-Ch5kmt1M.js";

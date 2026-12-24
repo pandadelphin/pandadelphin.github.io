@@ -1,1 +1,0 @@
-export{h as _WebAudioStaticSound,g as _WebAudioStaticSoundBuffer}from"./modelTemplate-Ch5kmt1M.js";
