@@ -1,1 +1,0 @@
-export{f as _WebAudioStaticSound,p as _WebAudioStaticSoundBuffer}from"./modelTemplate-B_dc_1ib.js";

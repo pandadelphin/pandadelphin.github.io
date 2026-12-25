@@ -1,0 +1,1 @@
+export{f as _WebAudioStaticSound,p as _WebAudioStaticSoundBuffer}from"./modelTemplate-zt4p1W5F.js";
