@@ -1,1 +1,0 @@
-export{f as _WebAudioStaticSound,p as _WebAudioStaticSoundBuffer}from"./modelTemplate-DeNdQ_i1.js";
