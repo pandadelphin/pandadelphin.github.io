@@ -1,0 +1,1 @@
+export{t as shadowMapVertexShader}from"./lighting-CviDegS6.js";
