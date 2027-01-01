@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en">
+<html lang="de">
   <head>
     <script>{
       const params = new URLSearchParams(location.search);
       const load = (link) => document.head.append(Object.assign(document.createElement("link"), link));
-      if (!params.has("offline")) load({"rel":"modulepreload","crossOrigin":"","href":"/skaterboy-game/assets/sockjsConnection-ClTrliTs.js"});
+      if (!params.has("offline") && (params.has("server") || !true)) load({"rel":"modulepreload","crossOrigin":"","href":"/skaterboy-game/assets/sockjsConnection-ClTrliTs.js"});
       if ((params.get("park") ?? "freibad") === "freibad") load({"rel":"modulepreload","crossOrigin":"","href":"/skaterboy-game/assets/freibad-ZCc-pN72.js"});
     }</script>
 
@@ -19,8 +19,8 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" type="image/png" href="./icons/icon-192.png" />
     <link rel="apple-touch-icon" href="./icons/icon-192.png" />
-    <style>html,body{height:100dvh;margin:0;overflow:hidden}#renderCanvas{outline:none;width:100%;height:100%;display:block}#status{color:#fff;pointer-events:none;background:#0000008c;border-radius:4px;padding:4px 8px;font:13px/1.4 system-ui,sans-serif;position:fixed;top:8px;left:8px}#skateHud,#trickHud,#controls,#parkGuide,#playersHud{color:#fff5dd;background:#191e22d4;border-radius:6px;padding:10px 14px;font:14px/1.5 system-ui,sans-serif;position:fixed}#parkGuide{background:#191e22f0;width:min(320px,42vw);max-height:65vh;font-size:12px;bottom:76px;left:12px;overflow:auto}#parkGuide svg{border:1px solid #536064;border-radius:4px;width:100%;margin-top:10px;display:block}#parkGuide summary{cursor:pointer;font-weight:700}#parkGuide details{border-top:1px solid #424b4d;padding:5px 0}#parkGuide p{margin:5px 0 8px}.park-orientation{color:#bac6c7;font-size:10px}#skateHud{bottom:12px;left:12px}#trickHud{pointer-events:none;font-size:20px;top:50px;left:12px}#controls{max-width:325px;max-height:65vh;top:12px;right:12px;overflow:auto}#controls summary{cursor:pointer;font-weight:700}#controls p{margin:8px 0 0}#playersHud{white-space:pre-line;max-width:260px;font-size:12px;bottom:12px;right:12px}#installApp{z-index:5;left:50%;top:max(12px, env(safe-area-inset-top));color:#fff5dd;cursor:pointer;background:#191e22ed;border:1px solid #fff5dd80;border-radius:8px;padding:10px 14px;font:700 14px system-ui,sans-serif;position:fixed;transform:translate(-50%)}.touch-enabled #installApp{top:calc(max(12px, env(safe-area-inset-top)) + 80px)}@media (width<=700px){#controls{max-width:220px;font-size:12px;top:auto;bottom:65px}#trickHud{max-width:80vw;font-size:16px}#skateHud{font-size:12px}#playersHud{max-width:160px;bottom:58px}}</style>
-    <script type="module" crossorigin src="/skaterboy-game/assets/index-BS9GK2_k.js"></script>
+    <style>html,body{background:#101214;height:100dvh;margin:0;overflow:hidden}#renderCanvas{outline:none;width:100%;height:100%;display:block}</style>
+    <script type="module" crossorigin src="/skaterboy-game/assets/index-CO58Ziwa.js"></script>
     <link rel="modulepreload" crossorigin href="/skaterboy-game/assets/rolldown-runtime-XKyaHtl9.js">
     <link rel="modulepreload" crossorigin href="/skaterboy-game/assets/observable.pure-B5E8yEYx.js">
     <link rel="modulepreload" crossorigin href="/skaterboy-game/assets/logger-CuBYPcDK.js">
@@ -93,102 +93,188 @@
     <link rel="modulepreload" crossorigin href="/skaterboy-game/assets/pbr.fragment-D8X4tov7.js">
     <link rel="modulepreload" crossorigin href="/skaterboy-game/assets/postprocess.vertex-DLkPtlr9.js">
     <link rel="modulepreload" crossorigin href="/skaterboy-game/assets/rgbdDecode.fragment-DeQGebt-.js">
-    <link rel="stylesheet" crossorigin href="/skaterboy-game/assets/index-D1ZbIkDe.css">
+    <link rel="stylesheet" crossorigin href="/skaterboy-game/assets/index-DDawwH55.css">
   </head>
   <body>
     <canvas id="renderCanvas" aria-label="Skatepark" tabindex="0"></canvas>
     <div id="touchTopBar">
       <div id="touchHud">
-        <div id="status" role="status"></div>
-        <div id="trickHud" role="status" aria-live="polite"></div>
-        <div id="skateHud"></div>
-      </div>
-      <nav id="gameMenu" aria-label="Game menus">
-        <button id="openSettings" type="button" aria-haspopup="dialog">
-          Settings
+        <div id="skateHud" role="group" aria-label="Punkte und Tempo">
+          <b id="score"></b><span id="speed"></span>
+        </div>
+        <button id="enableRidingSound" type="button" hidden>
+          Ton anschalten
         </button>
+      </div>
+      <nav id="gameMenu" aria-label="Menüs">
+        <details id="parkGuide"></details>
         <details id="controls">
-          <summary>SKATERBOY / Controls</summary>
-          <p>
-            <b>Touch / smartphone</b><br />
-            LS / RS circles: front / rear foot; drag from the center.<br />
-            Stick trails show your latest gesture and fade automatically.
-            Buttons light up while held; trigger meters show pressure.<br />
-            LT / RT thumb zones: slide left on LT, right on RT for more
-            pressure, release to let go. Enable optional tilt steering in
-            Settings. Hold both triggers to prepare, then release both to pump;
-            or hold/release either PUMP button with one thumb.<br />
-            B above LT: brake. A above RT: push. LB / RB: catch. D-pad down /
-            up: set / return to marker.<br />
-            Ollie: hold RS down, then flick LS up. Move LS left then up for a
-            kickflip, right then up for a heelflip. Scoop RS from down to the
-            side for a 180 shuvit, or continue to up for a 360, then pop.
-            Reverse feet for a nollie.<br />
-            On a rollback, the same gestures become fakie (RS down then LS up)
-            or switch (LS up then RS down).<br />
-            In air, move LS left / RS right (or the reverse) to turn the board
-            and feet sideways up to 90 degrees. Release to straighten.<br />
-            The camera follows your way by itself. Landscape gives more room.
-            Tap Y to cycle frontside, backside and classic cameras.
-          </p>
-          <p>
-            <b>Gamepad (standard Xbox / PlayStation)</b><br />
-            A / Cross or X / Square: push. B / Circle: mongo push. L3: brake.<br />
-            LT / L2 and RT / R2: steer; in air: body spin.<br />
-            Hold both triggers, then release: pump on curved ramps up to 45
-            degrees from horizontal, or near a straight bank's top edge. Holding
-            alone adds no speed.<br />
-            Keep right stick DOWN, flick left stick UP: ollie.<br />
-            While rolling backward: RS down then LS up for fakie; LS up then RS
-            down for switch. The sticks stay with the same feet.<br />
-            After preparing, flick front foot left: kickflip; right:
-            heelflip.<br />
-            Scoop rear stick from down to the side for a 180 shuvit, or continue
-            to up for a 360, then pop.<br />
-            In air, stick left/right tweaks the board and feet sideways up to 90
-            degrees; front/rear directions are mirrored. Up/down adjusts pitch.
-            Release to straighten.<br />
-            Reverse feet for nollies. Bumpers: catch (auto-catch also
-            enabled).<br />
-            D-pad DOWN: set marker. UP: return.<br />
-            Y / Triangle: frontside (default), backside, classic camera. Low
-            cameras keep their side when rolling fakie.
-          </p>
-          <p>
-            <b>Keyboard</b><br />
-            W push / S brake / A,D steer or spin.<br />
-            Hold Space, release: ollie. Hold Q/E before release: flip.<br />
-            Hold Z/C before release: 180 shuvit. Ctrl adjusts flip strength.<br />
-            Hold/release Shift: pump. G: catch. M: set marker. R: return.<br />
-            I,J,K,L = front foot; arrow keys = rear foot.
-          </p>
-          <p>
-            Land flat and aligned to roll away. Ollie onto a ledge edge or rail
-            aligned for a grind, sideways for a slide. Hold a foot up/down for
-            nose/tail contacts. Ollie out and link tricks before landing. Open
-            Map &amp; lines for the pump circuit, stair plaza and mega ramp.
-          </p>
+          <summary class="hud-button" aria-label="Hilfe" title="Hilfe">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M8 9a4 4 0 1 1 6.4 3.2c-1.5 1.1-2.4 1.8-2.4 3.3M12 19v.5"
+              />
+            </svg>
+          </summary>
+          <div class="hud-page">
+            <h2>Steuerung und Tricks</h2>
+            <section data-help="touch">
+              <h3>Handy</h3>
+              <ul>
+                <li>
+                  <b>LS / RS:</b> vorderer und hinterer Fuß, aus der Mitte
+                  ziehen. Die Spur zeigt deine letzte Bewegung
+                </li>
+                <li><b>A:</b> anschieben, <b>L3:</b> bremsen</li>
+                <li>
+                  <b>LT / RT:</b> LT nach links, RT nach rechts schieben:
+                  lenken, in der Luft drehen. Weiter außen wirkt stärker,
+                  Loslassen beendet es
+                </li>
+                <li>
+                  <b>PUMP:</b> halten und loslassen, holt in Rampen Schwung. LT
+                  und RT zusammen gehen auch
+                </li>
+                <li><b>LB/RB:</b> Board fangen</li>
+                <li>
+                  <b>Steuerkreuz runter / hoch:</b> Marker setzen / zurück zum
+                  Marker
+                </li>
+                <li>
+                  <b>Y:</b> Kamera wechseln: Frontside, Backside, klassisch. Sie
+                  folgt dir von selbst
+                </li>
+                <li>
+                  Gedrückte Tasten leuchten, LT und RT zeigen, wie stark du
+                  drückst
+                </li>
+                <li>Lenken durch Neigen: in den Einstellungen</li>
+                <li>Im Querformat ist mehr Platz</li>
+              </ul>
+            </section>
+            <section data-help="pad">
+              <h3>Gamepad</h3>
+              <ul>
+                <li><b>LS / RS:</b> vorderer und hinterer Fuß</li>
+                <li>
+                  <b>A oder X:</b> anschieben, <b>B:</b> Mongo-Push.
+                  PlayStation: Kreuz oder Viereck, Kreis
+                </li>
+                <li><b>L3:</b> bremsen</li>
+                <li><b>LT / RT (L2 / R2):</b> lenken, in der Luft drehen</li>
+                <li>
+                  <b>LT und RT:</b> halten und loslassen, holt Schwung: in
+                  Rampen bis 45 Grad oder nah an der Oberkante einer geraden
+                  Bank. Halten allein bringt nichts
+                </li>
+                <li>
+                  <b>LB oder RB:</b> Board fangen. Es geht auch von selbst
+                </li>
+                <li>
+                  <b>Steuerkreuz runter / hoch:</b> Marker setzen / zurück zum
+                  Marker
+                </li>
+                <li>
+                  <b>Y (Dreieck):</b> Kamera wechseln: Frontside, Backside,
+                  klassisch. Die tiefen Kameras bleiben beim Fakie auf ihrer
+                  Seite
+                </li>
+              </ul>
+            </section>
+            <section data-help="keys">
+              <h3>Tastatur</h3>
+              <ul>
+                <li><b>W:</b> anschieben, <b>S:</b> bremsen</li>
+                <li><b>A / D:</b> lenken, in der Luft drehen</li>
+                <li><b>Leertaste:</b> halten und loslassen für den Ollie</li>
+                <li><b>Dazu Q / E:</b> Kickflip / Heelflip</li>
+                <li><b>Dazu Y / C:</b> 180 Shuvit</li>
+                <li><b>Strg:</b> ändert die Stärke</li>
+                <li>
+                  <b>Umschalt:</b> halten und loslassen, holt in Rampen Schwung
+                </li>
+                <li>
+                  <b>G:</b> Board fangen, <b>M:</b> Marker setzen,
+                  <b>R:</b> zurück zum Marker
+                </li>
+                <li>
+                  <b>I J K L:</b> vorderer Fuß, <b>Pfeile:</b> hinterer Fuß
+                </li>
+              </ul>
+            </section>
+            <section data-help="tricks">
+              <h3>Tricks mit den Sticks</h3>
+              <ul>
+                <li><b>Ollie:</b> RS unten halten, dann LS schnell hoch</li>
+                <li><b>Kickflip:</b> RS unten halten, LS links, dann hoch</li>
+                <li><b>Heelflip:</b> RS unten halten, LS rechts, dann hoch</li>
+                <li><b>180 Shuvit:</b> RS von unten zur Seite, dann LS hoch</li>
+                <li>
+                  <b>360 Shuvit:</b> RS von unten über die Seite nach oben, dann
+                  LS hoch
+                </li>
+                <li>
+                  <b>Nollie:</b> Füße tauschen: LS oben halten, dann RS runter
+                </li>
+                <li>
+                  <b>Fakie und Switch:</b> dasselbe beim Rückwärtsrollen. RS
+                  runter, dann LS hoch ist Fakie. LS hoch, dann RS runter ist
+                  Switch. Die Sticks bleiben bei denselben Füßen
+                </li>
+                <li>
+                  <b>In der Luft:</b> LS links und RS rechts oder umgekehrt
+                  stellt Board und Füße quer, bis 90 Grad. Loslassen macht sie
+                  gerade
+                </li>
+                <li>
+                  <b>Mit dem Gamepad:</b> Ein Stick reicht dafür. Hoch oder
+                  runter kippt das Board
+                </li>
+                <li>
+                  <b>Grind und Slide:</b> mit dem Ollie auf eine Kante oder
+                  Rail, längs oder quer. Einen Fuß hoch oder runter halten: auf
+                  Nose oder Tail
+                </li>
+                <li>
+                  <b>Weiter:</b> mit dem Ollie wieder raus und noch einen Trick
+                  dranhängen
+                </li>
+                <li><b>Landen:</b> Board flach und gerade halten</li>
+              </ul>
+            </section>
+          </div>
         </details>
-        <details id="parkGuide" open></details>
+        <button
+          id="openSettings"
+          class="hud-button"
+          type="button"
+          aria-haspopup="dialog"
+          aria-label="Einstellungen"
+          title="Einstellungen"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M4 7h9M19 7h1M4 17h1M11 17h9M16 4.5a2.5 2.5 0 1 1 0 5a2.5 2.5 0 1 1 0-5M8 14.5a2.5 2.5 0 1 1 0 5a2.5 2.5 0 1 1 0-5"
+            />
+          </svg>
+        </button>
       </nav>
     </div>
-    <div id="playersHud" aria-label="Session scores"></div>
-    <button id="installApp" type="button" hidden>Install Skaterboy</button>
-    <button id="enableRidingSound" type="button">Enable game audio</button>
+    <div id="messages">
+      <p id="status" class="loading" role="status"></p>
+      <div id="trickHud" role="status" aria-live="polite">
+        <b id="trickName"></b><span id="trickPoints"></span>
+      </div>
+    </div>
+    <div id="playersHud" role="group" aria-label="Punkte aller Skater"></div>
     <dialog id="settingsDialog" aria-labelledby="settingsTitle">
       <header class="settings-header">
-        <div>
-          <p class="settings-eyebrow">SKATERBOY / MAKE IT YOURS</p>
-          <h1 id="settingsTitle">Settings</h1>
-        </div>
-        <button id="closeSettings" type="button" aria-label="Close settings">
-          Done
-        </button>
+        <h1 id="settingsTitle">Einstellungen</h1>
+        <button id="closeSettings" type="button">Zurück</button>
       </header>
-      <p class="settings-intro">Your ride. Your way to control it.</p>
       <section class="settings-card" aria-labelledby="tiltTitle">
         <div class="setting-row">
-          <h2 id="tiltTitle">Tilt steering</h2>
+          <h2 id="tiltTitle">Lenken durch Neigen</h2>
           <button
             id="tiltSteering"
             type="button"
@@ -197,42 +283,41 @@
             aria-labelledby="tiltTitle"
             aria-describedby="tiltDescription tiltStatus"
           >
-            Off
+            Aus
           </button>
         </div>
         <p id="tiltDescription">
-          Turn using your phone's gyroscope. Tilt left or right from your
-          comfortable holding angle. Touch triggers still work for steering,
-          spins and pumping.
+          Neig das Handy nach links oder rechts. Gerade ist, wie du es bequem
+          hältst. LT und RT gehen weiter: zum Lenken, Drehen und Schwungholen.
         </p>
         <p id="tiltStatus" role="status">
-          Use the outward LT / RT sliders to steer.
+          Du lenkst mit LT und RT. Weiter außen lenkt stärker.
         </p>
         <button id="calibrateTilt" type="button" disabled>
-          Recenter phone
+          Mitte neu setzen
         </button>
       </section>
       <section class="settings-card" aria-labelledby="vibrationTitle">
-        <h2 id="vibrationTitle">Controller vibration</h2>
+        <h2 id="vibrationTitle">Vibration am Gamepad</h2>
         <p>
-          Successful pumps give a short rumble. Support depends on your
-          controller, browser and connection; for Stadia, try USB if Bluetooth
-          does not vibrate.
+          Beim Schwungholen vibriert es kurz. Das kann nicht jedes Gamepad und
+          nicht jeder Browser. Stadia: Nimm USB, wenn es über Bluetooth nicht
+          geht.
         </p>
         <button
           id="testVibration"
           type="button"
           aria-describedby="vibrationStatus"
         >
-          Test vibration
+          Vibration testen
         </button>
         <p id="vibrationStatus" role="status">
-          Press a controller button, then test vibration.
+          Drück eine Taste am Gamepad und teste dann.
         </p>
       </section>
       <section class="settings-card" aria-labelledby="ridingSoundTitle">
         <div class="setting-row">
-          <h2 id="ridingSoundTitle">Skate sounds</h2>
+          <h2 id="ridingSoundTitle">Ton</h2>
           <button
             id="ridingSound"
             type="button"
@@ -241,35 +326,33 @@
             aria-labelledby="ridingSoundTitle"
             aria-describedby="ridingSoundStatus"
           >
-            On
+            An
           </button>
         </div>
-        <p>
-          Rolling volume follows your speed; pops, landings, grinds and board
-          slides play on local trick transitions.
-        </p>
+        <p>Rollen, Pop, Landung, Grind und Slide.</p>
         <p id="ridingSoundStatus" role="status">
-          Tap or press a key to unlock audio.
+          Tipp oder drück eine Taste, dann geht der Ton an.
         </p>
       </section>
-      <p class="settings-footer">
-        Controls saved on this device. More ways to make it yours soon.
-      </p>
+      <section class="settings-card" aria-labelledby="installTitle">
+        <h2 id="installTitle">Als App</h2>
+        <p>Dann startet Skaterboy ohne Browserleiste.</p>
+        <button id="installApp" type="button" hidden>
+          Skaterboy installieren
+        </button>
+      </section>
+      <p class="settings-footer">Gilt nur auf diesem Gerät.</p>
       <p id="settingsStorageStatus" role="status"></p>
     </dialog>
-    <div
-      id="touchControls"
-      role="group"
-      aria-label="Xbox-style touch controller"
-    >
+    <div id="touchControls" role="group" aria-label="Tasten zum Fahren">
       <div class="touch-side">
         <div class="touch-action-row">
-          <button class="touch-b" data-touch="brake" aria-label="Brake">
-            L3<span>BRAKE</span>
+          <button class="touch-b" data-touch="brake" aria-label="L3: bremsen">
+            L3<span>BREMSE</span>
           </button>
           <button
             data-touch="leftPump"
-            aria-label="Pump: hold then release both triggers with left thumb"
+            aria-label="Pump: LT und RT mit dem linken Daumen halten, dann loslassen"
           >
             PUMP<span>LT + RT</span>
           </button>
@@ -277,41 +360,45 @@
         <button
           class="touch-trigger"
           data-touch="leftTrigger"
-          aria-label="LT: steer left or spin; slide left for pressure"
+          aria-label="LT: nach links lenken oder drehen, nach links schieben wirkt stärker"
         >
           <b>LT <output class="trigger-value" aria-hidden="true">0%</output></b>
-          <span>SLIDE LEFT</span>
+          <span>NACH LINKS</span>
         </button>
         <div
           class="touch-stick"
           data-touch="left"
           role="group"
-          aria-label="LS: front foot, drag in any direction"
+          aria-label="LS: vorderer Fuß, in jede Richtung ziehen"
         >
           <svg class="stick-trail" viewBox="0 0 100 100" aria-hidden="true">
             <path class="stick-trail-path"></path>
           </svg>
           <span class="stick-knob"></span>
-          <span class="stick-label">LS / FRONT</span>
+          <span class="stick-label">LS / VORN</span>
         </div>
       </div>
       <div class="touch-actions">
-        <div class="touch-dpad" role="group" aria-label="Session marker D-pad">
+        <div
+          class="touch-dpad"
+          role="group"
+          aria-label="Steuerkreuz für den Marker"
+        >
           <span class="dpad-body" aria-hidden="true"></span>
           <button
             class="dpad-up"
             data-touch="resetMarker"
-            aria-label="D-pad up: return to marker"
+            aria-label="Steuerkreuz hoch: zurück zum Marker"
           >
-            <i class="dpad-arrow" aria-hidden="true"></i><span>RETURN</span>
+            <i class="dpad-arrow" aria-hidden="true"></i><span>ZURÜCK</span>
           </button>
           <span class="dpad-center" aria-hidden="true"></span>
           <button
             class="dpad-down"
             data-touch="setMarker"
-            aria-label="D-pad down: set marker"
+            aria-label="Steuerkreuz runter: Marker setzen"
           >
-            <i class="dpad-arrow" aria-hidden="true"></i><span>SET</span>
+            <i class="dpad-arrow" aria-hidden="true"></i><span>SETZEN</span>
           </button>
         </div>
         <div class="touch-action-row">
@@ -319,11 +406,11 @@
             id="cycleCamera"
             class="touch-y"
             type="button"
-            aria-label="Y: change camera; current camera: frontside"
+            aria-label="Y: Kamera wechseln, jetzt frontside"
           >
             Y<span id="cameraMode">FRONTSIDE</span>
           </button>
-          <button data-touch="catch" aria-label="LB / RB: catch board">
+          <button data-touch="catch" aria-label="LB / RB: Board fangen">
             LB/RB<span>CATCH</span>
           </button>
         </div>
@@ -332,33 +419,33 @@
         <div class="touch-action-row">
           <button
             data-touch="rightPump"
-            aria-label="Pump: hold then release both triggers with right thumb"
+            aria-label="Pump: LT und RT mit dem rechten Daumen halten, dann loslassen"
           >
             PUMP<span>LT + RT</span>
           </button>
-          <button class="touch-a" data-touch="push" aria-label="A: push">
-            A<span>PUSH</span>
+          <button class="touch-a" data-touch="push" aria-label="A: anschieben">
+            A<span>SCHUB</span>
           </button>
         </div>
         <button
           class="touch-trigger"
           data-touch="rightTrigger"
-          aria-label="RT: steer right or spin; slide right for pressure"
+          aria-label="RT: nach rechts lenken oder drehen, nach rechts schieben wirkt stärker"
         >
           <b>RT <output class="trigger-value" aria-hidden="true">0%</output></b>
-          <span>SLIDE RIGHT</span>
+          <span>NACH RECHTS</span>
         </button>
         <div
           class="touch-stick"
           data-touch="right"
           role="group"
-          aria-label="RS: rear foot, drag in any direction"
+          aria-label="RS: hinterer Fuß, in jede Richtung ziehen"
         >
           <svg class="stick-trail" viewBox="0 0 100 100" aria-hidden="true">
             <path class="stick-trail-path"></path>
           </svg>
           <span class="stick-knob"></span>
-          <span class="stick-label">RS / REAR</span>
+          <span class="stick-label">RS / HINTEN</span>
         </div>
       </div>
     </div>
