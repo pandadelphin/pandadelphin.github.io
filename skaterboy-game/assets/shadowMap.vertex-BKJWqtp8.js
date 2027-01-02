@@ -1,1 +1,0 @@
-export{t as shadowMapVertexShader}from"./lighting-AyPPCA04.js";
